@@ -71,12 +71,12 @@ export default function Mountain({ className }: { className?: string }) {
   }, []);
 
   return (
-    <div className={`flex w-full flex-col items-center ${className}`}>
+    <div className={`am-container ${className}`}>
       <svg
         ref={svgRef}
         width={screenWidth}
         height={screenHeight}
-        className="svg mountain overflow-visible"
+        className="svg mountain"
         xmlns="http://www.w3.org/2000/svg"
       ></svg>
       {/* <canvas
