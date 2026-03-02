@@ -1,10 +1,3 @@
-/**
- * Most of these functions were taken from:
- *
- * https://github.com/SelfMadeSystem/Portfolio/blob/main/src/utils/MathUtils.ts
- *
- */
-
 export type Vec2 = [number, number];
 
 /**
@@ -62,7 +55,9 @@ export function randomBool(probability = 0.5): boolean {
  * @returns The random ID with the given length
  */
 export function randomId(length = 8): string {
-  return Array.from({ length }, () => Math.floor(Math.random() * 16).toString(16)).join('');
+  return Array.from({ length }, () =>
+    Math.floor(Math.random() * 16).toString(16)
+  ).join('');
 }
 
 /**
@@ -161,7 +156,7 @@ export function bezier(a: Vec2, b: Vec2, c: Vec2, d: Vec2, t: number): Vec2 {
   return lerpVec2(
     lerpVec2(lerpVec2(a, b, t), lerpVec2(b, c, t), t),
     lerpVec2(lerpVec2(b, c, t), lerpVec2(c, d, t), t),
-    t,
+    t
   );
 }
 
@@ -175,5 +170,10 @@ export function isInView(element: HTMLElement, dist = 0): boolean {
   const rect = element.getBoundingClientRect();
   const height = window.innerHeight || document.documentElement.clientHeight;
   const width = window.innerWidth || document.documentElement.clientWidth;
-  return rect.bottom >= -dist && rect.right >= -dist && rect.top <= height + dist && rect.left <= width + dist;
+  return (
+    rect.bottom >= -dist &&
+    rect.right >= -dist &&
+    rect.top <= height + dist &&
+    rect.left <= width + dist
+  );
 }
